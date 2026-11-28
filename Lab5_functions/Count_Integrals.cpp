@@ -146,7 +146,8 @@ int main() {
 	}
 
 	std::cout << std::fixed << std::setprecision(10);
-	double o1, o2;
+	double o1;
+	int o2;
 
 	std::tie(o1, o2) = count_left_rectangles(0, 1, Function1, eps);
 	std::cout << "first function value(left rectangles) is " << o1 << " n for precision is " << o2 << '\n';
