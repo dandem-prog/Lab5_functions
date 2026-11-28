@@ -136,24 +136,32 @@ int main() {
 	double pi = M_PI;
 	std::cout << "enter precision eps \n";
 	double eps;
-	std::cin >> eps;
+	if (!(std::cin >> eps)) {
+		std::cout << "error. precision must be a number\n";
+		return 0;
+	}
+	if (eps <= 0) {
+		std::cout << "error. precision must be >0\n";
+		return 0;
+	}
 
 	std::cout << std::fixed << std::setprecision(10);
+	double o1, o2;
 
-	auto [o1, o2] = count_left_rectangles(0, 1, Function1, eps);
+	std::tie(o1, o2) = count_left_rectangles(0, 1, Function1, eps);
 	std::cout << "first function value(left rectangles) is " << o1 << " n for precision is " << o2 << '\n';
-	auto [o3, o4] = count_parabolic_trapezoid(0, 1, Function1, eps);
-	std::cout << "first function value(parabolic trapezoid) is " << o3 << " n for precision is " << o4 << '\n';
+	std::tie(o1, o2) = count_parabolic_trapezoid(0, 1, Function1, eps);
+	std::cout << "first function value(parabolic trapezoid) is " << o1 << " n for precision is " << o2 << '\n';
 
-	auto [o5, o6] = count_right_rectangles(0, pi / 4, Function2, eps);
-	std::cout << "second function value(right rectangles) is " << o5 << " n for precision is " << o6 << '\n';
-	auto [o7, o8] = count_trapezoid(0, pi / 4, Function2, eps);
-	std::cout << "second function value(trapezoid) is " << o7 << " n for precision is " << o8 << '\n';
+	std::tie(o1, o2) = count_right_rectangles(0, pi / 4, Function2, eps);
+	std::cout << "second function value(right rectangles) is " << o1 << " n for precision is " << o2 << '\n';
+	std::tie(o1, o2) = count_trapezoid(0, pi / 4, Function2, eps);
+	std::cout << "second function value(trapezoid) is " << o1 << " n for precision is " << o2 << '\n';
 
-	auto [o9, o10] = count_mid_rectangles(0, pi / 6, Function3, eps);
-	std::cout << "third function value(mid rectangles) is " << o9 << " n for precision is " << o10 << '\n';
-	auto [o11, o12] = count_parabolic_trapezoid(0, pi / 6, Function3, eps);
-	std::cout << "third function value(parabolic trapezoid) is " << o11 << " n for precision is " << o12 << '\n';
+	std::tie(o1, o2) = count_mid_rectangles(0, pi / 6, Function3, eps);
+	std::cout << "third function value(mid rectangles) is " << o1 << " n for precision is " << o2 << '\n';
+	std::tie(o1, o2) = count_parabolic_trapezoid(0, pi / 6, Function3, eps);
+	std::cout << "third function value(parabolic trapezoid) is " << o1 << " n for precision is " << o2 << '\n';
 
 	return 0;
 }
